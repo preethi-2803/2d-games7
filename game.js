@@ -1734,6 +1734,9 @@
     }
 
     p.x += p.vx * dt;
+    const minX = GAME_META.wallThickness + 20;
+    const maxX = GAME_META.canvasWidth - GAME_META.wallThickness - 20;
+    p.x = Math.max(minX, Math.min(maxX, p.x));
   }
 
   // Phase 1: Bends the bimetallic strip angle directly using A (cool) and D (heat)
