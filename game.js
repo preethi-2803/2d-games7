@@ -2020,6 +2020,7 @@
         showAlert("SELECT CIRCUIT A FIRST", "error", 2.0);
       } else if (isPhase4ReadyA()) {
         p4.activatedA = true;
+        p4.selectedCircuit = "B";
         p4.liveScore += Math.round(500 - Math.abs(p4.tempA - cfg.circuitA.targetTemp) * 40);
         state.cameraShake = 5;
         AudioEngine.circuitActivate();
