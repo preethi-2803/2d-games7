@@ -2196,6 +2196,7 @@
       p5.surgeRemaining = nextWarning - surgeCycle;
       p5.surgeProgress = 1 - p5.surgeRemaining / Math.max(0.1, safeDuration);
     }
+    p5.surgeProgress = Math.max(0, Math.min(1, p5.surgeProgress));
 
     if (p5.surgeWarning && !previousSurgeWarning) {
       showAlert(`ELECTRICAL SURGE ${p5.surgeWindowIndex} WARNING — WAIT FOR SAFE WINDOW`, "error", 1.8);
