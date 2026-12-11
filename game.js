@@ -1764,7 +1764,7 @@
     const cfg = PHASE_REGISTRY[state.activePhaseKey];
 
     // At 0° -> 24°C, at ~36.4° -> 75°C, at 60° -> 108°C, at -15° -> 14°C.
-    const angleRatio = (state.stripAngle - cfg.minAngle) / (cfg.maxAngle - cfg.minAngle);
+    const angleRatio = Math.max(0, Math.min(1, (state.stripAngle - cfg.minAngle) / (cfg.maxAngle - cfg.minAngle)));
     const minCoolingTemp = 14;
     const baseEquilibrium = minCoolingTemp + angleRatio * (cfg.maxTemp - minCoolingTemp);
 
@@ -1775,6 +1775,7 @@
     // Thermal inertia: heats slightly faster than it radiates away
     const rate = equilibriumTemp > state.currentTemperature ? 2.1 : 1.65;
     state.currentTemperature += (equilibriumTemp - state.currentTemperature) * Math.min(1, rate * dt);
+    state.currentTemperature = Math.max(minCoolingTemp, Math.min(cfg.maxTemp, state.currentTemperature));
 
     const inMatchRange = isTemperatureMatched();
     if (inMatchRange && !state.wasInMatchRange) {
