@@ -3544,6 +3544,9 @@
   // 10. Particles & Main Simulation Loop
   // --------------------------------------------------------------------------
   function spawnSparks(x, y, count, color) {
+    if (state.sparks.length >= 240) {
+      state.sparks.splice(0, state.sparks.length - 239);
+    }
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
       const speed = 55 + Math.random() * 190;
