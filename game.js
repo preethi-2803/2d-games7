@@ -1641,6 +1641,7 @@
   }
 
   function resumeGame() {
+    clearHeldKeys();
     setOverlayState("PLAYING");
     lastTimestamp = performance.now();
   }
