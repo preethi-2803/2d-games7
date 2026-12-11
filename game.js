@@ -2208,6 +2208,7 @@
       p5.surgeRemaining = nextWarning - surgeCycle;
       p5.surgeProgress = 1 - p5.surgeRemaining / Math.max(0.1, safeDuration);
     }
+    p5.surgeRemaining = Math.max(0, p5.surgeRemaining);
     p5.surgeProgress = Math.max(0, Math.min(1, p5.surgeProgress));
 
     if (p5.surgeWarning && !previousSurgeWarning) {
