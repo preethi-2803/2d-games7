@@ -1113,6 +1113,14 @@
         lastTimestamp = performance.now();
       }
     });
+    window.addEventListener("pagehide", () => {
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+      clearTimeout(phase4CompletionTimer);
+      clearTimeout(phase5CompletionTimer);
+    });
     if (animationFrameId) cancelAnimationFrame(animationFrameId);
     animationFrameId = requestAnimationFrame(gameLoop);
   }
