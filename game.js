@@ -3323,9 +3323,9 @@
       if (!p5.completedStages.includes(stageNumber)) p5.completedStages.push(stageNumber);
 
       if (phaseKey === "5-20") {
-        PHASE_REGISTRY["1-5"].unlocked = true;
+        if (PHASE_REGISTRY["1-5"]) PHASE_REGISTRY["1-5"].unlocked = true;
         dom.phase5CarryScore.textContent = `${state.cumulativeScore}`;
-        dom.phase5CompletedStages.textContent = p5.completedStages.join(" · ");
+        dom.phase5CompletedStages.textContent = p5.completedStages.slice().sort((a, b) => a - b).join(" · ");
         state.mode = "PHASE5";
         dom.overlayPhase5.classList.add("active");
         return;
