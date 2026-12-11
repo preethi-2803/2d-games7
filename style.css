@@ -1610,3 +1610,12 @@ kbd {
     font-size: 0.68rem;
   }
 }
+
+button {
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--neon-blue);
+  outline-offset: 2px;
+}
