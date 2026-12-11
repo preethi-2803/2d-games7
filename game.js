@@ -1342,8 +1342,15 @@
     });
   }
 
+  function clearInputKeys() {
+    for (const k of Object.keys(keys)) {
+      keys[k] = false;
+    }
+  }
+
   // Handles keyboard inputs cleanly per active phase
   function bindKeyboardEvents() {
+    window.addEventListener("blur", clearInputKeys);
     window.addEventListener("keydown", (event) => {
       const code = event.code;
 
