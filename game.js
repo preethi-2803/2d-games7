@@ -1047,6 +1047,13 @@
     updateTutorialDisplay();
 
     lastTimestamp = performance.now();
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && state.mode === "PLAYING") {
+        setOverlayState("PAUSED");
+      } else if (!document.hidden) {
+        lastTimestamp = performance.now();
+      }
+    });
     if (animationFrameId) cancelAnimationFrame(animationFrameId);
     animationFrameId = requestAnimationFrame(gameLoop);
   }
