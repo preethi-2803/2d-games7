@@ -37,7 +37,8 @@
       maxTemp: 112,
       minAngle: -15,
       maxAngle: 60,
-      startAngle: 0
+      startAngle: 0,
+      timeLimit: 60
     },
     "1-2": {
       level: 1,
@@ -57,7 +58,8 @@
       matchMaxAngle: 32.5,
       minAngle: -21,
       maxAngle: 51,
-      startAngle: 0
+      startAngle: 0,
+      timeLimit: 55
     },
     "1-3": {
       level: 1,
@@ -77,7 +79,8 @@
       tempAdjustSpeed: 24, // Smooth & responsive °C/s while holding UP or DOWN
       minAngle: -8.4,
       maxAngle: 61.6,
-      startAngle: 0
+      startAngle: 0,
+      timeLimit: 60
     },
     "1-4": {
       level: 1,
@@ -107,7 +110,8 @@
         matchMaxTemp: 102,
         anglePerDegC: 0.52, // 25°C -> 0°, 100°C -> 39.0°
         tempAdjustSpeed: 24
-      }
+      },
+      timeLimit: 75
     },
     "1-5": {
       level: 2,
@@ -134,7 +138,8 @@
       tokenScore: 0,
       windStrength: 0,
       surgeWindow: false,
-      activationOrder: [0, 1]
+      activationOrder: [0, 1],
+      timeLimit: 70
     },
     "5-6": {
       level: 2,
@@ -154,7 +159,8 @@
       tokenScore: 0,
       windStrength: 0,
       surgeWindow: false,
-      activationOrder: [0, 1, 2]
+      activationOrder: [0, 1, 2],
+      timeLimit: 85
     },
     "5-7": {
       level: 2,
@@ -172,7 +178,8 @@
       tokenScore: 125,
       windStrength: 18,
       surgeWindow: false,
-      activationOrder: [0]
+      activationOrder: [0],
+      timeLimit: 80
     },
     "5-8": {
       level: 2,
@@ -196,7 +203,8 @@
       surgeWarningSeconds: 1.5,
       surgeStartSeconds: 4.5,
       surgeDurationSeconds: 1.5,
-      activationOrder: [0, 1]
+      activationOrder: [0, 1],
+      timeLimit: 95
     },
     "5-9": {
       level: 3,
@@ -218,7 +226,8 @@
       surgeStartSeconds: 5.5,
       surgeWarningSeconds: 2,
       surgeDurationSeconds: 1.5,
-      activationOrder: [0]
+      activationOrder: [0],
+      timeLimit: 65
     },
     "5-10": {
       level: 3,
@@ -241,7 +250,8 @@
       surgeStartSeconds: 4.8,
       surgeWarningSeconds: 1.8,
       surgeDurationSeconds: 1.2,
-      activationOrder: [0, 1]
+      activationOrder: [0, 1],
+      timeLimit: 85
     },
     "5-11": {
       level: 3,
@@ -260,7 +270,8 @@
       tokenScore: 160,
       windStrength: 28,
       surgeWindow: false,
-      activationOrder: [0, 1]
+      activationOrder: [0, 1],
+      timeLimit: 70
     },
     "5-12": {
       level: 3,
@@ -284,7 +295,8 @@
       surgeStartSeconds: 5.5,
       surgeWarningSeconds: 1.8,
       surgeDurationSeconds: 1.4,
-      activationOrder: [1, 0, 2]
+      activationOrder: [1, 0, 2],
+      timeLimit: 105
     },
     "5-13": {
       level: 4,
@@ -304,7 +316,8 @@
       windStrength: 58,
       safeZones: [{ min: 130, max: 270 }, { min: 505, max: 655 }, { min: 925, max: 1070 }],
       surgeWindow: false,
-      activationOrder: [0, 1]
+      activationOrder: [0, 1],
+      timeLimit: 70
     },
     "5-14": {
       level: 4,
@@ -333,7 +346,8 @@
         { startSeconds: 7.2, warningSeconds: 1.5, durationSeconds: 1.0 }
       ],
       secondSurgeStartSeconds: 7.5,
-      activationOrder: [0, 1, 2]
+      activationOrder: [0, 1, 2],
+      timeLimit: 95
     },
     "5-15": {
       level: 4,
@@ -379,7 +393,8 @@
       surgeWarningSeconds: 1.8,
       surgeDurationSeconds: 1.3,
       activationOrder: [0, 1, 2],
-      requiresFinalRelay: true
+      requiresFinalRelay: true,
+      timeLimit: 115
     },
     "5-17": {
       level: 5,
@@ -393,7 +408,8 @@
       requiredTokens: 1,
       windStrength: 0,
       surgeWindow: false,
-      activationOrder: [0]
+      activationOrder: [0],
+      timeLimit: 80
     },
     "5-18": {
       level: 5,
@@ -410,7 +426,8 @@
       requiredTokens: 2,
       windStrength: 38,
       surgeWindow: false,
-      activationOrder: [0, 1]
+      activationOrder: [0, 1],
+      timeLimit: 70
     },
     "5-19": {
       level: 5,
@@ -432,7 +449,8 @@
       surgeWarningSeconds: 0,
       surgeStartSeconds: 4.2,
       surgeDurationSeconds: 1.5,
-      activationOrder: [0, 1, 2]
+      activationOrder: [0, 1, 2],
+      timeLimit: 120
     },
     "5-20": {
       level: 5,
@@ -455,7 +473,8 @@
       surgeStartSeconds: 4.2,
       surgeDurationSeconds: 1.5,
       activationOrder: [0, 1, 2],
-      requiresFinalRelay: true
+      requiresFinalRelay: true,
+      timeLimit: 130
     }
   };
 
@@ -965,6 +984,8 @@
     dom.tutorialStepCounter = document.getElementById("tutorialStepCounter");
     dom.tutorialMessage = document.getElementById("tutorialMessage");
     dom.tutorialDots = document.getElementById("tutorialDots");
+    dom.tutorialPanel = document.getElementById("tutorialPanel");
+    dom.btnTutorialClose = document.getElementById("btnTutorialClose");
     dom.btnTutorialNext = document.getElementById("btnTutorialNext");
 
     dom.alertBanner = document.getElementById("alertBanner");
@@ -1340,6 +1361,12 @@
       startPhase(button.dataset.stageKey);
     });
 
+    if (dom.btnTutorialClose) {
+      dom.btnTutorialClose.addEventListener("click", () => {
+        AudioEngine.click();
+        if (dom.tutorialPanel) dom.tutorialPanel.classList.add("hidden");
+      });
+    }
     dom.btnTutorialNext.addEventListener("click", () => {
       AudioEngine.click();
       advanceTutorialMessage();
@@ -1717,6 +1744,7 @@
   function openHowToPlay(returnMode) {
     AudioEngine.click();
     clearHeldKeys();
+    if (dom.tutorialPanel) dom.tutorialPanel.classList.remove("hidden");
     state.previousModeBeforeHowTo = returnMode;
     state.howToPageIndex = 0;
     renderHowToPage();
@@ -2994,6 +3022,13 @@
   }
 
   // Updates all DOM HUD readouts, meters, progress bar, and status indicator
+  function formatCountdownMMSS(seconds) {
+    const total = Math.max(0, Math.ceil(seconds));
+    const mins = Math.floor(total / 60);
+    const secs = total % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
   function updateHUD() {
     const cfg = PHASE_REGISTRY[state.activePhaseKey] || PHASE_REGISTRY["1-1"];
     const temp = state.currentTemperature;
@@ -3005,6 +3040,12 @@
     const displayAngle = Math.abs(state.stripAngle) < 0.05 ? 0 : state.stripAngle;
     dom.hudCurrentTemp.textContent = `${displayTemp.toFixed(1)}°C`;
     dom.hudStripAngle.textContent = `${displayAngle.toFixed(1)}°`;
+
+    if (dom.p5TimerStatus && cfg.timeLimit) {
+      const remaining = Math.max(0, cfg.timeLimit - state.phaseTime);
+      dom.p5TimerStatus.textContent = formatCountdownMMSS(remaining);
+      dom.p5TimerStatus.className = `telemetry-value ${remaining <= 15 ? "status-text-error" : "status-text-ready"}`;
+    }
 
     if (state.activePhaseKey.startsWith("5-")) {
       updatePhase5HUD(cfg);
@@ -3632,6 +3673,16 @@
 
     if (state.mode === "PLAYING") {
       state.phaseTime += dt;
+      const activeCfg = PHASE_REGISTRY[state.activePhaseKey];
+      if (activeCfg && activeCfg.timeLimit && !state.activePhaseKey.startsWith("5-")) {
+        if (state.phaseTime >= activeCfg.timeLimit) {
+          clearHeldKeys();
+          dom.stageFailureTitle.textContent = "TIME EXPIRED";
+          dom.stageFailureMessage.textContent = `Stage ${activeCfg.stageNumber || activeCfg.phase} ran out of time. Restart the stage to try again.`;
+          setOverlayState("FAILED");
+          return;
+        }
+      }
       if (state.activePhaseKey.startsWith("5-")) {
         updatePhase5Stage(dt);
       } else if (state.activePhaseKey === "1-4") {
