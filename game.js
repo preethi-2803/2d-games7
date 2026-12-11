@@ -2918,8 +2918,10 @@
     dom.hudGameTitle.textContent = GAME_META.title;
     dom.hudLevel.textContent = `LEVEL ${cfg.level}`;
     dom.hudPhase.textContent = state.activePhaseKey.startsWith("5-") ? `STAGE ${cfg.stageNumber || cfg.phase}` : `PHASE ${cfg.phase}`;
-    dom.hudCurrentTemp.textContent = `${temp.toFixed(1)}°C`;
-    dom.hudStripAngle.textContent = `${state.stripAngle.toFixed(1)}°`;
+    const displayTemp = Math.abs(temp) < 0.05 ? 0 : temp;
+    const displayAngle = Math.abs(state.stripAngle) < 0.05 ? 0 : state.stripAngle;
+    dom.hudCurrentTemp.textContent = `${displayTemp.toFixed(1)}°C`;
+    dom.hudStripAngle.textContent = `${displayAngle.toFixed(1)}°`;
 
     if (state.activePhaseKey.startsWith("5-")) {
       updatePhase5HUD(cfg);
