@@ -154,3 +154,12 @@ Completing each stage updates **Level Select** (`COMPLETED` / `AVAILABLE` / `LOC
 4. **Stage 20 — Final Circuit:** Collect three tokens, tune and activate all three phase buses in order during SAFE windows, then press `SPACE` again to engage the final relay.
 
 Each completed stage adds to the carried score and completed-stage record. Stage 20 displays the final score and all completed stages. **Play Again** starts a fresh Stage 17 run; **Main Menu** returns to the main menu. Restarting a stage resets its circuits, tokens, wind, and stage score without erasing score already earned in earlier stages.
+
+## Automated Regression Testing
+
+Run the Node.js regression suite to verify all 20 stages, thermal/circuit configurations, tutorial coverage, and initial state:
+
+```bash
+node --check game.js
+node test_regression.js
+```
