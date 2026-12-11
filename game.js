@@ -1540,6 +1540,7 @@
   function refreshLevelSelect() {
     const fragment = document.createDocumentFragment();
     let availableCount = 0;
+    let completedCount = 0;
 
     STAGE_SELECT_KEYS.forEach((phaseKey, index) => {
       const stageNumber = index + 1;
@@ -1548,6 +1549,7 @@
       const unlocked = implemented && cfg.unlocked;
       const completed = Boolean(state.completedStagesSet && state.completedStagesSet.has(stageNumber));
       if (unlocked) availableCount += 1;
+      if (completed) completedCount += 1;
 
       const button = document.createElement("button");
       button.type = "button";
@@ -1571,7 +1573,7 @@
     });
 
     dom.levelSelectGrid.replaceChildren(fragment);
-    dom.menuProgressReadout.textContent = `${availableCount} / 20 AVAILABLE`;
+    dom.menuProgressReadout.textContent = `${completedCount} / 20 COMPLETED · ${availableCount} UNLOCKED`;
   }
 
   // Starts the requested phase ("1-1", "1-2", "1-3", or "1-4") cleanly
