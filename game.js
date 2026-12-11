@@ -1,5 +1,5 @@
 /* ==========================================================================
-   G1715: CONDUIT BIMETALLIC — Level 1 · Phases 1 & 2 Engine
+   G1715: CONDUIT BIMETALLIC — 5-Phase / 20-Stage Campaign Engine
    Pure HTML5 Canvas + CSS3 + Vanilla JavaScript (Zero external libraries)
    ========================================================================== */
 
