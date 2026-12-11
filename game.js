@@ -2882,7 +2882,7 @@
   // --------------------------------------------------------------------------
   function updateTutorialDisplay() {
     const messages = TUTORIAL_BY_PHASE[state.activePhaseKey] || TUTORIAL_BY_PHASE["1-1"];
-    const idx = Math.min(state.tutorialIndex, messages.length - 1);
+    const idx = Math.max(0, Math.min(state.tutorialIndex, messages.length - 1));
     const total = messages.length;
 
     dom.tutorialMessage.textContent = messages[idx];
@@ -2892,8 +2892,13 @@
     for (let i = 0; i < total; i++) {
       const dot = document.createElement("span");
       dot.className = "tutorial-dot";
+      dot.title = `Tip ${i + 1} of ${total}`;
       if (i < idx) dot.classList.add("completed");
       if (i === idx) dot.classList.add("active");
+      dot.addEventListener("click", () => {
+        state.tutorialIndex = i;
+        updateTutorialDisplay();
+      });
       dom.tutorialDots.appendChild(dot);
     }
 
