@@ -1826,6 +1826,7 @@
   function updatePhase2ThermalBending(dt) {
     const cfg = PHASE_REGISTRY["1-2"];
     updateThermalControlAndStrip(dt, cfg);
+    state.stripAngle = Math.max(cfg.minAngle, Math.min(cfg.maxAngle, state.stripAngle));
 
     const aligned = isPhase2AngleMatched();
     if (aligned && !state.wasInMatchRange) {
