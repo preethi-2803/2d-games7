@@ -2209,7 +2209,7 @@
   }
 
   function attemptPhase5Action() {
-    if (state.mode !== "PLAYING") return;
+    if (state.mode !== "PLAYING" || state.circuitActivated) return;
     const cfg = PHASE_REGISTRY[state.activePhaseKey];
     const p5 = state.phase5;
 
