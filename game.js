@@ -2138,7 +2138,11 @@
     if (p5.tokensCollected < cfg.requiredTokens && Math.abs(p5.playerX - p5.tokenX) < 42) {
       p5.tokensCollected += 1;
       p5.liveScore += cfg.tokenScore || 0;
-      p5.tokenX = 180 + ((p5.tokensCollected * 267) % 830);
+      let nextTokenX = 180 + ((p5.tokensCollected * 267) % 830);
+      if (Math.abs(nextTokenX - p5.playerX) < 120) {
+        nextTokenX = nextTokenX < 600 ? nextTokenX + 320 : nextTokenX - 320;
+      }
+      p5.tokenX = nextTokenX;
       p5.tokenDirection = p5.tokensCollected % 2 === 0 ? -1 : 1;
       AudioEngine.matchLock();
       showAlert(`ENERGY TOKEN ${p5.tokensCollected} / ${cfg.requiredTokens}`, "match", 1.4);
