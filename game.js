@@ -2121,7 +2121,10 @@
       }
     } else if (cfg.requiredTokens > 0) {
       p5.tokenX += p5.tokenDirection * 62 * dt;
-      if (p5.tokenX < 110 || p5.tokenX > GAME_META.canvasWidth - 110) p5.tokenDirection *= -1;
+      if (p5.tokenX < 110 || p5.tokenX > GAME_META.canvasWidth - 110) {
+        p5.tokenDirection *= -1;
+        p5.tokenX = Math.max(110, Math.min(GAME_META.canvasWidth - 110, p5.tokenX));
+      }
     }
 
     if (p5.tokensCollected < cfg.requiredTokens && Math.abs(p5.playerX - p5.tokenX) < 42) {
