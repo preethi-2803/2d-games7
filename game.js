@@ -2201,6 +2201,7 @@
     if (p5.surgeWarning && !previousSurgeWarning) {
       showAlert(`ELECTRICAL SURGE ${p5.surgeWindowIndex} WARNING — WAIT FOR SAFE WINDOW`, "error", 1.8);
     } else if (p5.surgeActive && !previousSurgeActive) {
+      AudioEngine.errorBuzz();
       showAlert(`SURGE ${p5.surgeWindowIndex} ACTIVE — CIRCUITS LOCKED`, "error", 1.4);
     } else if (!p5.surgeActive && previousSurgeActive) {
       showAlert("SAFE WINDOW — CIRCUITS AVAILABLE", "match", 1.2);
