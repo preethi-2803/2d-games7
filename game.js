@@ -1048,12 +1048,53 @@
     dom.controlsPhase5 = document.getElementById("controlsPhase5");
   }
 
+  const SAVE_STORAGE_KEY = "g1715_conduit_bimetallic_save_v1";
+
+  function saveProgress() {
+    try {
+      const payload = {
+        cumulativeScore: state.cumulativeScore,
+        completedStages: Array.from(state.completedStagesSet),
+        unlockedKeys: Object.keys(PHASE_REGISTRY).filter((k) => PHASE_REGISTRY[k].unlocked)
+      };
+      window.localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // Ignore storage quota or private-mode errors
+    }
+  }
+
+  function loadProgress() {
+    try {
+      const raw = window.localStorage.getItem(SAVE_STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (Number.isFinite(data.cumulativeScore) && data.cumulativeScore >= 0) {
+        state.cumulativeScore = data.cumulativeScore;
+      }
+      if (Array.isArray(data.completedStages)) {
+        data.completedStages.forEach((n) => {
+          if (Number.isInteger(n) && n >= 1 && n <= 20) {
+            state.completedStagesSet.add(n);
+          }
+        });
+      }
+      if (Array.isArray(data.unlockedKeys)) {
+        data.unlockedKeys.forEach((k) => {
+          if (PHASE_REGISTRY[k]) PHASE_REGISTRY[k].unlocked = true;
+        });
+      }
+    } catch {
+      // Ignore corrupted or unavailable storage
+    }
+  }
+
   // Initializes the game engine, DOM bindings, particle pools, and render loop
   function initGame() {
     canvas = document.getElementById("gameCanvas");
     ctx = canvas.getContext("2d");
 
     cacheDomElements();
+    loadProgress();
     initPlasmaParticles();
     bindUIEvents();
     bindKeyboardEvents();
@@ -3331,6 +3372,7 @@
       const nextStageKey = `5-${completedNumber + 1}`;
       if (PHASE_REGISTRY[nextStageKey]) PHASE_REGISTRY[nextStageKey].unlocked = true;
     }
+    saveProgress();
 
     if (phaseKey.startsWith("5-")) {
       const p5 = state.phase5;
