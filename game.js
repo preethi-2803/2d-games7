@@ -1840,6 +1840,7 @@
   function updatePhase3HeatThreshold(dt) {
     const cfg = PHASE_REGISTRY["1-3"];
     updateThermalControlAndStrip(dt, cfg);
+    state.stripAngle = Math.max(cfg.minAngle, Math.min(cfg.maxAngle, state.stripAngle));
 
     const matched = isPhase3ThresholdMatched();
     if (matched && !state.wasInMatchRange) {
@@ -1848,6 +1849,9 @@
     } else if (state.currentTemperature > cfg.matchMaxTemp && Math.random() < dt * 6) {
       // Visual overheat embers when exceeding 102°C
       spawnSparks(600 + (Math.random() - 0.5) * 34, GAME_META.floorY - 95, 1, "#ff3b5c");
+    }
+    if (state.currentTemperature > cfg.matchMaxTemp + 15 && state.alertTimer <= 0) {
+      showAlert("OVERHEATING — COOL DOWN BELOW 102°C", "error", 1.6);
     }
     state.wasInMatchRange = matched;
   }
