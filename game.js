@@ -2089,7 +2089,11 @@
   }
 
   function getPhase5ExpectedCircuitIndex(cfg, p5 = state.phase5) {
-    return getPhase5ActivationOrder(cfg)[p5.expectedCircuit];
+    const order = getPhase5ActivationOrder(cfg);
+    if (!Array.isArray(order) || p5.expectedCircuit < 0 || p5.expectedCircuit >= order.length) {
+      return undefined;
+    }
+    return order[p5.expectedCircuit];
   }
 
   function updatePhase5Stage(dt) {
