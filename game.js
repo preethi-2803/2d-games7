@@ -1527,6 +1527,13 @@
     dom.menuViewCredits.classList.toggle("hidden", view !== "CREDITS");
     if (view === "HOME") {
       dom.menuScoreReadout.textContent = `SCORE ${state.cumulativeScore}`;
+    } else if (view === "LEVELS") {
+      refreshLevelSelect();
+    }
+    const activeView = view === "LEVELS" ? dom.menuViewLevelSelect : view === "CREDITS" ? dom.menuViewCredits : dom.menuViewHome;
+    const firstBtn = activeView?.querySelector("button:not(:disabled)");
+    if (firstBtn && typeof firstBtn.focus === "function") {
+      firstBtn.focus({ preventScroll: true });
     }
   }
 
