@@ -2290,10 +2290,14 @@
       spawnSparks(950, GAME_META.floorY - 115, 28, "#00ff88");
       spawnSparks(590, GAME_META.floorY - 120, 16, "#00e5ff");
     } else {
+      const cfg = PHASE_REGISTRY["1-1"];
+      const hint = state.currentTemperature < cfg.matchMinTemp
+        ? "TOO COLD — HEAT STRIP HIGHER"
+        : "TOO HOT — COOL STRIP LOWER";
       state.incorrectFlashTimer = 1.4;
       state.cameraShake = 4;
       AudioEngine.errorBuzz();
-      showAlert("INCORRECT TEMPERATURE", "error", 2.0);
+      showAlert(hint, "error", 2.0);
       spawnSparks(950, GAME_META.floorY - 115, 12, "#ff3b5c");
     }
     updateHUD();
