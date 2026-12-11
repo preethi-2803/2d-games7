@@ -3337,8 +3337,10 @@
       const stageBonus = Math.max(250, Math.round(700 - state.phaseTime * 8));
       const stageScore = (p5.liveScore || 0) + stageBonus;
       state.scoreBreakdown = { precision: p5.liveScore || 0, inspection: 100 * cfg.requiredTokens, time: stageBonus, total: stageScore };
-      state.cumulativeScore += stageScore;
+      const safeScore = Number.isFinite(stageScore) ? Math.max(0, stageScore) : 0;
+      state.cumulativeScore += safeScore;
       if (!p5.completedStages.includes(stageNumber)) p5.completedStages.push(stageNumber);
+      refreshLevelSelect();
 
       if (phaseKey === "5-20") {
         if (PHASE_REGISTRY["1-5"]) PHASE_REGISTRY["1-5"].unlocked = true;
